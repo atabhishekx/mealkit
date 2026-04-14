@@ -2,6 +2,10 @@
 
 A beautiful, full-stack meal kit delivery platform built with Node.js, Express, MongoDB, and vanilla JavaScript. Features user authentication, product browsing, shopping cart, and order management.
 
+## 🚀 Live Demo
+
+**🔗 Live URL**: [https://mealkit.onrender.com](https://mealkit.onrender.com)
+
 ## ✨ Features
 
 - ✅ **User Authentication** - Sign up and login with bcrypt password hashing
@@ -221,16 +225,55 @@ Or sign up with any new credentials.
 
 ## 📊 Sample Data
 
-The application auto-seeds 6 meal kits on first run:
+The application auto-seeds 40+ meal kits on first run including:
 
-1. **Garlic Butter Pasta Primavera** - ₹499 (Vegetarian, 20 mins)
-2. **Thai Green Chicken Curry** - ₹599 (Non-Veg, 25 mins)
-3. **Mediterranean Quinoa Bowl** - ₹449 (Vegetarian, 22 mins)
-4. **Grilled Salmon with Asparagus** - ₹749 (Non-Veg, 18 mins)
-5. **Spiced Paneer Tikka Masala** - ₹549 (Vegetarian, 28 mins)
-6. **Vegan Buddha Bowl** - ₹429 (Vegan, 20 mins)
+- **Garlic Butter Pasta Primavera** - ₹499 (Vegetarian, 20 mins)
+- **Thai Green Chicken Curry** - ₹599 (Non-Veg, 25 mins)
+- **Mediterranean Quinoa Bowl** - ₹449 (Vegetarian, 22 mins)
+- **Grilled Salmon with Asparagus** - ₹749 (Non-Veg, 18 mins)
+- **Spiced Paneer Tikka Masala** - ₹549 (Vegetarian, 28 mins)
+- **Vegan Buddha Bowl** - ₹429 (Vegan, 20 mins)
+- **Butter Chicken** - ₹649 (Non-Veg, 30 mins)
+- **Chicken Biryani** - ₹699 (Non-Veg, 40 mins)
+- **Palak Paneer** - ₹519 (Vegetarian, 26 mins)
+- **Daal Tadka** - ₹389 (Vegan, 22 mins)
+- And many more Indian, Asian, and Western dishes...
 
 All data is stored in MongoDB Atlas.
+
+## ☁️ Deployment
+
+### Deploy on Render (Recommended)
+
+1. **Push to GitHub** (already done)
+2. Go to [render.com](https://render.com) → New → Web Service
+3. Connect your GitHub repo
+4. Configure:
+   - **Name**: mealkit
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+5. Add Environment Variables:
+   - `MONGODB_URI` = your MongoDB Atlas connection string
+   - `PORT` = 10000
+   - `SESSION_SECRET` = a random string
+   - `NODE_ENV` = production
+6. Click Create
+
+Your app will be live at `https://mealkit.onrender.com`
+
+### Deploy on Railway
+
+1. Go to [railway.app](https://railway.app) → New Project
+2. Connect GitHub repo
+3. Add `MONGODB_URI`, `PORT`, `SESSION_SECRET` environment variables
+4. Deploy
+
+### Deploy on Glitch
+
+1. Go to [glitch.com](https://glitch.com)
+2. Create new project → "Import from GitHub"
+3. Add environment variables in `.env` file
+4. Automatic deployment
 
 ## 🔧 API Endpoints
 
