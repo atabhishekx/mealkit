@@ -46,7 +46,7 @@ router.post('/', checkAuth, async (req, res) => {
 // Get user's orders
 router.get('/user/orders', checkAuth, async (req, res) => {
   try {
-    const orders = await Order.find({ userId: req.session.userId }).populate('items.productId');
+    const orders = await Order.find({ userId: req.session.userId }).populate('items.productId').sort({ createdAt: -1 });
     res.json({ success: true, orders });
   } catch (error) {
     console.error('Error fetching orders:', error);

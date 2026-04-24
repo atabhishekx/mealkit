@@ -59,11 +59,13 @@ mongoose.connect(mongoUri, {
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
 const orderRoutes = require('./routes/orders');
+const adminRoutes = require('./routes/admin');
 
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Serve main HTML file
 app.get('/', (req, res) => {
@@ -84,6 +86,10 @@ app.get('/auth', (req, res) => {
 
 app.get('/signup', (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'signup.html'));
+});
+
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'admin.html'));
 });
 
 app.get('/test', (req, res) => {
@@ -118,6 +124,27 @@ async function initializeSampleData() {
       });
       await newDemoUser.save();
       console.log('✅ Demo user created: demo / demo123');
+    }
+
+    // Create admin user if it doesn't exist
+    const adminUser = await User.findOne({ username: 'admin' });
+    if (!adminUser) {
+      console.log('👑 Creating admin user...');
+      const newAdminUser = new User({
+        username: 'admin',
+        email: 'admin@example.com',
+        password: 'admin123',
+        role: 'admin'
+      });
+      await newAdminUser.save();
+      console.log('✅ Admin user created: admin / admin123');
+    } else {
+      // Update existing admin user to ensure correct role
+      if (adminUser.role !== 'admin') {
+        adminUser.role = 'admin';
+        await adminUser.save();
+        console.log('✅ Admin user role updated to admin');
+      }
     }
 
     const count = await Product.countDocuments();

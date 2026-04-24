@@ -4,7 +4,8 @@ const productSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true,
-    trim: true
+    trim: true,
+    index: true
   },
   description: {
     type: String,
@@ -13,12 +14,24 @@ const productSchema = new mongoose.Schema({
   price: {
     type: Number,
     required: true,
-    min: 0
+    min: 0,
+    index: true
   },
   category: {
     type: String,
     enum: ['vegetarian', 'non-vegetarian', 'vegan'],
-    required: true
+    required: true,
+    index: true
+  },
+  cuisine: {
+    type: String,
+    default: 'Indian',
+    index: true
+  },
+  dietaryRestrictions: {
+    type: [String],
+    enum: ['vegan', 'gluten-free', 'keto', 'dairy-free', 'nut-free'],
+    default: []
   },
   cookTime: {
     type: String,
@@ -61,10 +74,25 @@ const productSchema = new mongoose.Schema({
     fat: String,
     carbs: String
   },
+  rating: {
+    type: Number,
+    min: 0,
+    max: 5,
+    default: 4.5,
+    index: true
+  },
+  totalOrders: {
+    type: Number,
+    default: 0,
+    index: true
+  },
   createdAt: {
     type: Date,
     default: Date.now
   }
 });
+
+// Text index for search functionality
+productSchema.index({ name: 'text', description: 'text', 'ingredients.name': 'text', cuisine: 'text' });
 
 module.exports = mongoose.model('Product', productSchema);

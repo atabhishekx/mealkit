@@ -256,7 +256,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Fetch current user
 async function fetchCurrentUser() {
   try {
-    const response = await fetch(`${API_BASE}/auth/me`);
+    const response = await fetch(`${API_BASE}/auth/me`, {
+      credentials: 'include'
+    });
     if (response.ok) {
       const data = await response.json();
       if (data.success) {
@@ -345,10 +347,10 @@ function displayProducts(products) {
         </div>
 
         <div class="meal-footer">
-          <div class="meal-price">₹${product.price}</div>
+          <div class="meal-price">₹${product.price+" "} </div>
           <div class="meal-buttons">
             <button class="meal-button recipe-btn" onclick="openRecipe('${product._id}')">View Recipe</button>
-            <button class="meal-button add-cart-btn" onclick="addToCart('${product._id}', ${product.price})">🛒 Add Kit</button>
+            <br><button class="meal-button add-cart-btn" onclick="addToCart('${product._id}', ${product.price})">🛒 Add Kit</button>
           </div>
         </div>
       </div>
@@ -461,9 +463,30 @@ function updateUI() {
       e.preventDefault();
       showUserMenu();
     };
+    
+    // Remove existing admin link if any
+    const existingAdminLink = document.querySelector('a[href="/admin"]');
+    if (existingAdminLink) {
+      existingAdminLink.parentElement.remove();
+    }
+    
+    // Add admin link if user is admin
+    if (currentUser.role === 'admin') {
+      const adminLink = document.createElement('li');
+      adminLink.innerHTML = '<a href="/admin" class="nav-link">Admin</a>';
+      const navbarMenu = document.querySelector('.navbar-menu');
+      // Insert before the auth button
+      navbarMenu.insertBefore(adminLink, navbarMenu.lastElementChild);
+    }
   } else {
     authBtn.textContent = 'Login';
     authBtn.onclick = () => window.location.href = '/auth';
+    
+    // Remove admin link if user logs out
+    const existingAdminLink = document.querySelector('a[href="/admin"]');
+    if (existingAdminLink) {
+      existingAdminLink.parentElement.remove();
+    }
   }
 }
 

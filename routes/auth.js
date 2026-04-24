@@ -93,11 +93,12 @@ router.get('/me', async (req, res) => {
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
-    res.json({ success: true, user: { id: user._id, username: user.username, email: user.email } });
+    res.json({ success: true, user: { id: user._id, username: user.username, email: user.email, role: user.role } });
   } catch (error) {
     console.error('Get user error:', error);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
+
 
 module.exports = router;
